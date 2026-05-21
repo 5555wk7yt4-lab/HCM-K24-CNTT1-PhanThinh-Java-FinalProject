@@ -1,0 +1,105 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-05-20T23:33:31.999+07:00  INFO 9532 --- [smart_healthcare] [           main] c.e.p.ProjectFinalApplication            : Starting ProjectFinalApplication using Java 21.0.10 with PID 9532 (C:\JAVA\Project_Final\build\classes\java\main started by OS in C:\JAVA\Project_Final)
+2026-05-20T23:33:32.003+07:00  INFO 9532 --- [smart_healthcare] [           main] c.e.p.ProjectFinalApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-05-20T23:33:33.217+07:00  INFO 9532 --- [smart_healthcare] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-20T23:33:33.336+07:00  INFO 9532 --- [smart_healthcare] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 105 ms. Found 9 JPA repository interfaces.
+2026-05-20T23:33:34.066+07:00  INFO 9532 --- [smart_healthcare] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-05-20T23:33:34.085+07:00  INFO 9532 --- [smart_healthcare] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-20T23:33:34.086+07:00  INFO 9532 --- [smart_healthcare] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-05-20T23:33:34.158+07:00  INFO 9532 --- [smart_healthcare] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-20T23:33:34.159+07:00  INFO 9532 --- [smart_healthcare] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2059 ms
+2026-05-20T23:33:34.390+07:00  INFO 9532 --- [smart_healthcare] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-20T23:33:34.474+07:00  INFO 9532 --- [smart_healthcare] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-05-20T23:33:34.517+07:00  INFO 9532 --- [smart_healthcare] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-20T23:33:34.884+07:00  INFO 9532 --- [smart_healthcare] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-20T23:33:34.915+07:00  INFO 9532 --- [smart_healthcare] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-20T23:33:35.285+07:00  INFO 9532 --- [smart_healthcare] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@563263a
+2026-05-20T23:33:35.286+07:00  INFO 9532 --- [smart_healthcare] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-20T23:33:35.391+07:00  INFO 9532 --- [smart_healthcare] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.44
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-20T23:33:36.716+07:00  INFO 9532 --- [smart_healthcare] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-20T23:33:36.855+07:00  INFO 9532 --- [smart_healthcare] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-20T23:33:37.148+07:00  INFO 9532 --- [smart_healthcare] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-20T23:33:37.978+07:00  INFO 9532 --- [smart_healthcare] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-05-20T23:33:37.978+07:00  WARN 9532 --- [smart_healthcare] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-05-20T23:33:38.132+07:00  WARN 9532 --- [smart_healthcare] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-20T23:33:38.714+07:00  INFO 9532 --- [smart_healthcare] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-05-20T23:33:38.724+07:00  INFO 9532 --- [smart_healthcare] [           main] c.e.p.ProjectFinalApplication            : Started ProjectFinalApplication in 7.48 seconds (process running for 8.016)
+Hibernate: select count(*) from specialties s1_0
+Hibernate: select count(*) from medicines m1_0
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+2026-05-20T23:33:38.941+07:00  INFO 9532 --- [smart_healthcare] [           main] c.e.p.config.DataInitializer             : Updated existing admin user: ThinhPhanAdmin
+Hibernate: update users set enabled=?,password=?,role=?,username=? where id=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+2026-05-20T23:33:46.674+07:00  INFO 9532 --- [smart_healthcare] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-20T23:33:46.675+07:00  INFO 9532 --- [smart_healthcare] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-20T23:33:46.676+07:00  INFO 9532 --- [smart_healthcare] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select d1_0.id,d1_0.bio,d1_0.experience_years,d1_0.qualification,d1_0.specialty_id,d1_0.user_id from doctors d1_0 join users u1_0 on u1_0.id=d1_0.user_id where u1_0.id=?
+Hibernate: select a1_0.id,a1_0.appointment_time,a1_0.created_at,a1_0.doctor_id,a1_0.patient_id,a1_0.reason,a1_0.status from appointments a1_0 join doctors d1_0 on d1_0.id=a1_0.doctor_id where d1_0.id=? and a1_0.status in (?,?) order by a1_0.appointment_time
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select d1_0.id,d1_0.bio,d1_0.experience_years,d1_0.qualification,d1_0.specialty_id,d1_0.user_id from doctors d1_0 join users u1_0 on u1_0.id=d1_0.user_id where u1_0.id=?
+Hibernate: select a1_0.id,a1_0.appointment_time,a1_0.created_at,a1_0.doctor_id,a1_0.patient_id,a1_0.reason,a1_0.status from appointments a1_0 join doctors d1_0 on d1_0.id=a1_0.doctor_id where d1_0.id=? and a1_0.status in (?,?) order by a1_0.appointment_time
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select d1_0.id,d1_0.bio,d1_0.experience_years,d1_0.qualification,d1_0.specialty_id,d1_0.user_id from doctors d1_0 join users u1_0 on u1_0.id=d1_0.user_id where u1_0.id=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: select s1_0.id,s1_0.description,s1_0.name from specialties s1_0
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select a1_0.id,a1_0.appointment_time,a1_0.created_at,a1_0.doctor_id,a1_0.patient_id,a1_0.reason,a1_0.status from appointments a1_0 join users p1_0 on p1_0.id=a1_0.patient_id where p1_0.id=? order by a1_0.appointment_time desc
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select a1_0.id,a1_0.appointment_time,a1_0.created_at,a1_0.doctor_id,a1_0.patient_id,a1_0.reason,a1_0.status from appointments a1_0 join users p1_0 on p1_0.id=a1_0.patient_id where p1_0.id=? order by a1_0.appointment_time desc
+Hibernate: select s1_0.id,s1_0.description,s1_0.name from specialties s1_0
+Hibernate: select d1_0.id,d1_0.bio,d1_0.experience_years,d1_0.qualification,d1_0.specialty_id,d1_0.user_id from doctors d1_0
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select d1_0.id,d1_0.bio,d1_0.experience_years,d1_0.qualification,d1_0.specialty_id,d1_0.user_id from doctors d1_0 join users u1_0 on u1_0.id=d1_0.user_id where u1_0.id=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: select s1_0.id,s1_0.description,s1_0.name from specialties s1_0
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: update user_profiles set address=?,avatar=?,date_of_birth=?,full_name=?,gender=?,phone=?,user_id=? where id=?
+Hibernate: select d1_0.id,d1_0.bio,d1_0.experience_years,d1_0.qualification,d1_0.specialty_id,d1_0.user_id from doctors d1_0 join users u1_0 on u1_0.id=d1_0.user_id where u1_0.id=?
+Hibernate: select s1_0.id,s1_0.description,s1_0.name from specialties s1_0 where s1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.enabled,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select up1_0.id,up1_0.address,up1_0.avatar,up1_0.date_of_birth,up1_0.full_name,up1_0.gender,up1_0.phone,up1_0.user_id from user_profiles up1_0 join users u1_0 on u1_0.id=up1_0.user_id where u1_0.id=?
+Hibernate: update user_profiles set address=?,avatar=?,date_of_birth=?,full_name=?,gender=?,phone=?,user_id=? where id=?
+2026-05-21T00:02:43.226+07:00  WARN 9532 --- [smart_healthcare] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m7s328ms374µs700ns).
+2026-05-21T00:07:28.229+07:00  WARN 9532 --- [smart_healthcare] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m14s994ms142µs700ns).
+2026-05-21T00:41:25.438+07:00  WARN 9532 --- [smart_healthcare] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m57s208ms753µs200ns).
+2026-05-21T00:42:47.998+07:00  WARN 9532 --- [smart_healthcare] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m22s561ms9µs).
+2026-05-21T08:00:38.723+07:00  WARN 9532 --- [smart_healthcare] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7h17m19s883ms448µs700ns).

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examine Patient - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .navbar { box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .navbar-brand { font-weight: 700; }
+        .sidebar {
+            position: fixed;
+            top: 56px;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            width: 240px;
+            padding: 20px 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            border-left: 3px solid transparent;
+            padding-left: 1.5rem;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: #fff;
+        }
+        main { margin-left: 240px; padding: 86px 20px 30px; }
+        .card {
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .sidebar { margin-left: -240px; transition: margin-left 0.3s; }
+            main { margin-left: 0; padding: 86px 16px 24px; }
+            .sidebar.show { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/"><i class="fas fa-hospital"></i> Smart Healthcare</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <span class="nav-link me-3"><i class="fas fa-user-md"></i> <span sec:authentication="name"></span> (Doctor)</span>
+                </li>
+                <li class="nav-item">
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-light btn-sm"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<nav class="sidebar">
+    <div class="nav flex-column">
+        <a class="nav-link" href="/doctor/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+        <a class="nav-link active" href="/doctor/appointments"><i class="fas fa-calendar"></i> My Appointments</a>
+        <a class="nav-link" href="/doctor/profile"><i class="fas fa-user"></i> My Profile</a>
+    </div>
+</nav>
+
+<main>
+    <div class="container-fluid">
+        <h1 class="mb-4"><i class="fas fa-stethoscope"></i> Examine Patient</h1>
+
+        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show">
+            <i class="fas fa-exclamation-circle"></i> <span th:text="${errorMessage}">Error</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><strong>Appointment</strong></div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4"><strong>Patient:</strong> <span th:text="${appointment.patient.username}">patient</span></div>
+                    <div class="col-md-4"><strong>Time:</strong> <span th:text="${#temporals.format(appointment.appointmentTime, 'dd/MM/yyyy HH:mm')}">time</span></div>
+                    <div class="col-md-4"><strong>Status:</strong> <span th:text="${appointment.status}">PENDING</span></div>
+                </div>
+                <div class="mt-2"><strong>Reason:</strong> <span th:text="${appointment.reason} ?: 'No reason provided'">reason</span></div>
+            </div>
+        </div>
+
+        <form th:action="@{/doctor/examine}" method="post" th:object="${medicalRecordRequest}">
+            <input type="hidden" th:field="*{appointmentId}">
+
+            <div class="card">
+                <div class="card-header"><strong>Medical Record</strong></div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Symptoms</label>
+                        <textarea class="form-control" rows="3" th:field="*{symptoms}"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Diagnosis</label>
+                        <textarea class="form-control" rows="3" th:field="*{diagnosis}"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Note</label>
+                        <textarea class="form-control" rows="3" th:field="*{note}"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><strong>Prescription Item</strong></div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Medicine</label>
+                            <select class="form-select" name="items[0].medicineId" required>
+                                <option value="">Choose medicine</option>
+                                <option th:each="medicine : ${medicines}"
+                                        th:value="${medicine.id}"
+                                        th:text="${medicine.name + ' (' + medicine.stockQuantity + ' available)'}">Medicine</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" min="1" class="form-control" name="items[0].quantity" value="1" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Dosage</label>
+                            <input type="text" class="form-control" name="items[0].dosage" placeholder="Example: 1 tablet">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Instruction</label>
+                            <input type="text" class="form-control" name="items[0].instruction" placeholder="Example: after meals">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Complete Examination</button>
+            <a href="/doctor/appointments" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

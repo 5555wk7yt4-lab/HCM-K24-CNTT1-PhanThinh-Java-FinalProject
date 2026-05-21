@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical History - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 56px;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            width: 240px;
+            padding: 20px 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            border-left: 3px solid transparent;
+            padding-left: 1.5rem;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: #fff;
+        }
+
+        main {
+            margin-left: 240px;
+            padding: 86px 20px 30px;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .history-card {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .history-card h5 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .history-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .history-info-item {
+            padding: 0.5rem 0;
+        }
+
+        .history-info-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.875rem;
+        }
+
+        .history-info-value {
+            color: #333;
+        }
+
+        .medicines-list {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .medicines-list h6 {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.75rem;
+        }
+
+        .medicine-item {
+            background: #f8f9fa;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .badge-status {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .badge-status.pending {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .badge-status.completed {
+            background-color: #51cf66;
+            color: white;
+        }
+
+        .badge-status.cancelled {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-left: -240px;
+                transition: margin-left 0.3s;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 86px 16px 24px;
+            }
+
+            .sidebar.show {
+                margin-left: 0;
+            }
+
+            .history-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-hospital"></i> Smart Healthcare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link me-3">
+                            <i class="fas fa-user"></i> <span sec:authentication="name"></span>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-light btn-sm">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="nav flex-column">
+            <a class="nav-link" href="/patient/dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a class="nav-link active" href="/patient/history">
+                <i class="fas fa-history"></i> Medical History
+            </a>
+            <a class="nav-link" href="/patient/appointments">
+                <i class="fas fa-calendar"></i> My Appointments
+            </a>
+            <a class="nav-link" href="/patient/profile">
+                <i class="fas fa-user"></i> My Profile
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container-fluid">
+            <h1 class="mb-4"><i class="fas fa-history"></i> Medical History</h1>
+
+            <div th:if="${histories.isEmpty()}" class="alert alert-info">
+                <i class="fas fa-info-circle"></i> You don't have any medical records yet.
+            </div>
+
+            <div th:each="history : ${histories}">
+                <div class="history-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5>
+                            <i class="fas fa-user-md"></i>
+                            <span th:text="${history.doctorName}">Doctor Name</span>
+                            -
+                            <span class="text-muted" th:text="${history.doctorSpecialty}">Specialty</span>
+                        </h5>
+                        <span th:classappend="'badge-status ' + ${history.appointmentStatus.toLowerCase()}"
+                              class="badge-status" th:text="${history.appointmentStatus}">PENDING</span>
+                    </div>
+
+                    <div class="history-info">
+                        <div class="history-info-item">
+                            <div class="history-info-label"><i class="fas fa-calendar"></i> Appointment Date</div>
+                            <div class="history-info-value" th:text="${#temporals.format(history.appointmentDate, 'dd/MM/yyyy HH:mm')}">
+                                Date
+                            </div>
+                        </div>
+                        <div class="history-info-item">
+                            <div class="history-info-label"><i class="fas fa-hashtag"></i> Appointment ID</div>
+                            <div class="history-info-value" th:text="${history.appointmentId}">ID</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <strong><i class="fas fa-stethoscope"></i> Diagnosis</strong>
+                        <p class="mt-2 text-muted" th:text="${history.diagnosis} ?: 'Not available yet'">
+                            Diagnosis text
+                        </p>
+                    </div>
+
+                    <div class="medicines-list" th:if="${!history.medicines.isEmpty()}">
+                        <h6><i class="fas fa-pills"></i> Prescribed Medicines</h6>
+                        <div th:each="medicine : ${history.medicines}" class="medicine-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <strong th:text="${medicine.medicineName}">Medicine Name</strong>
+                                    <br>
+                                    <small class="text-muted">
+                                        <span th:if="${medicine.dosage}" th:text="${'Dosage: ' + medicine.dosage}">Dosage</span>
+                                        <span th:if="${medicine.dosage} and ${medicine.quantity}">&nbsp;|&nbsp;</span>
+                                        <span th:if="${medicine.quantity}" th:text="${'Quantity: ' + medicine.quantity}">Quantity</span>
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <strong th:text="${'$' + #numbers.formatDecimal(medicine.price, 1, 2)}">$0.00</strong>
+                                </div>
+                            </div>
+                            <small th:if="${medicine.instruction}" class="text-muted d-block mt-1" th:text="${medicine.instruction}">
+                                Instructions
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="medicines-list" th:if="${history.medicines.isEmpty()}">
+                        <i class="fas fa-info-circle"></i> No medicines prescribed
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-4 mt-5">
+        <div class="container">
+            <p class="text-muted">&copy; 2026 Smart Healthcare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

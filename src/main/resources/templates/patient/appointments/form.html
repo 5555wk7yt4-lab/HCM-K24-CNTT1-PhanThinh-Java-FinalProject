@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 56px;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            width: 240px;
+            padding: 20px 0;
+            box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            border-left: 3px solid transparent;
+            padding-left: 1.5rem;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: #fff;
+        }
+
+        main {
+            margin-left: 240px;
+            padding: 86px 20px 30px;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        .invalid-feedback {
+            display: block;
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #6b3f8f 100%);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btns .btn {
+            flex: 1;
+        }
+
+        .alert {
+            border-radius: 0.5rem;
+        }
+
+        .doctor-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .doctor-info-item {
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-left: -240px;
+                transition: margin-left 0.3s;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 86px 16px 24px;
+            }
+
+            .sidebar.show {
+                margin-left: 0;
+            }
+
+            .action-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-hospital"></i> Smart Healthcare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link me-3">
+                            <i class="fas fa-user"></i> <span sec:authentication="name"></span>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-light btn-sm">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="nav flex-column">
+            <a class="nav-link" href="/patient/dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a class="nav-link" href="/patient/history">
+                <i class="fas fa-history"></i> Medical History
+            </a>
+            <a class="nav-link active" href="/patient/appointments">
+                <i class="fas fa-calendar"></i> My Appointments
+            </a>
+            <a class="nav-link" href="/patient/profile">
+                <i class="fas fa-user"></i> My Profile
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container-fluid">
+            <h1 class="mb-4"><i class="fas fa-calendar-plus"></i> Book Appointment</h1>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Appointment Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-circle"></i> <span th:text="${errorMessage}">Error</span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+
+                            <form th:action="@{/patient/appointments/create}" method="post" th:object="${appointmentRequest}">
+                                <div class="form-group mb-3">
+                                    <label for="specialty" class="form-label">
+                                        <i class="fas fa-hospital"></i> Select Specialty *
+                                    </label>
+                                    <select class="form-control" id="specialty" onchange="filterDoctors()">
+                                        <option value="">-- Choose a specialty --</option>
+                                        <option th:each="specialty : ${specialties}"
+                                                th:value="${specialty.id}"
+                                                th:text="${specialty.name}">
+                                            Specialty
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="doctorId" class="form-label">
+                                        <i class="fas fa-user-md"></i> Select Doctor *
+                                    </label>
+                                    <select class="form-control" id="doctorId" th:field="*{doctorId}"
+                                            th:classappend="${#fields.hasErrors('doctorId')} ? 'is-invalid'" required>
+                                        <option value="">-- Choose a doctor --</option>
+                                        <option th:each="doctor : ${doctors}"
+                                                th:value="${doctor.id}"
+                                                th:data-specialty="${doctor.specialty.id}"
+                                                th:text="${doctor.user.username + ' (' + doctor.specialty.name + ')'}">
+                                            Doctor
+                                        </option>
+                                    </select>
+                                    <div th:if="${#fields.hasErrors('doctorId')}" class="invalid-feedback">
+                                        <span th:errors="*{doctorId}"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="appointmentTime" class="form-label">
+                                        <i class="fas fa-clock"></i> Appointment Date & Time *
+                                    </label>
+                                    <input type="datetime-local" class="form-control" id="appointmentTime"
+                                           th:field="*{appointmentTime}"
+                                           th:classappend="${#fields.hasErrors('appointmentTime')} ? 'is-invalid'"
+                                           required>
+                                    <small class="text-muted">Please select a future date and time</small>
+                                    <div th:if="${#fields.hasErrors('appointmentTime')}" class="invalid-feedback">
+                                        <span th:errors="*{appointmentTime}"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="reason" class="form-label">
+                                        <i class="fas fa-stethoscope"></i> Reason for Visit
+                                    </label>
+                                    <textarea class="form-control" id="reason" th:field="*{reason}"
+                                              rows="4" placeholder="Describe your symptoms or reason for visit"></textarea>
+                                </div>
+
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> Please book your appointment at least 24 hours in advance.
+                                </div>
+
+                                <div class="action-btns">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-check"></i> Book Appointment
+                                    </button>
+                                    <a href="/patient/appointments" class="btn btn-secondary btn-lg">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Booking Tips</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="doctor-info">
+                                <h6><i class="fas fa-lightbulb"></i> Recommendations</h6>
+                                <div class="doctor-info-item">
+                                    <strong>• Choose your specialty</strong> - Select the medical specialty that matches your needs
+                                </div>
+                                <div class="doctor-info-item">
+                                    <strong>• Select a doctor</strong> - Pick from available doctors in your chosen specialty
+                                </div>
+                                <div class="doctor-info-item">
+                                    <strong>• Pick a time</strong> - Choose an available date and time
+                                </div>
+                                <div class="doctor-info-item">
+                                    <strong>• Add details</strong> - Describe your symptoms or reason for visit
+                                </div>
+                                <div class="doctor-info-item">
+                                    <strong>• Arrive early</strong> - Please arrive 15 minutes before your appointment
+                                </div>
+                            </div>
+
+                            <div class="alert alert-warning mt-3">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Important:</strong> If your appointment time conflicts with another booking, the system will notify you.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-4 mt-5">
+        <div class="container">
+            <p class="text-muted">&copy; 2026 Smart Healthcare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function filterDoctors() {
+            const specialtySelect = document.getElementById('specialty');
+            const doctorSelect = document.getElementById('doctorId');
+            const selectedSpecialty = specialtySelect.value;
+
+            // Show/hide doctor options based on selected specialty
+            const options = doctorSelect.querySelectorAll('option');
+            options.forEach(option => {
+                if (!option.value || option.value === '') {
+                    option.style.display = '';
+                } else if (option.dataset.specialty === selectedSpecialty) {
+                    option.style.display = '';
+                } else {
+                    option.style.display = 'none';
+                }
+            });
+
+            // Reset doctor selection
+            doctorSelect.value = '';
+        }
+    </script>
+</body>
+</html>
+
